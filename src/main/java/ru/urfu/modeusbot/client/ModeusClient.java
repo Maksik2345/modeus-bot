@@ -5,6 +5,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
+import ru.urfu.modeusbot.dto.ScheduleResponse;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -33,7 +34,7 @@ public class ModeusClient {
         this.personId = personId;
     }
 
-    public String getSchedule(Instant from, Instant to) {
+    public ScheduleResponse getSchedule(Instant from, Instant to) {
         Map<String, Object> requestBody = Map.of(
                 "size", 500,
                 "timeMin", from.toString(),
@@ -46,6 +47,6 @@ public class ModeusClient {
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(requestBody)
                 .retrieve()
-                .body(String.class);
+                .body(ScheduleResponse.class);
     }
 }
