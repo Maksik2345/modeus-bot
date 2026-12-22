@@ -9,5 +9,4 @@ public class ModeusBotApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(ModeusBotApplication.class, args);
 	}
-
 }
