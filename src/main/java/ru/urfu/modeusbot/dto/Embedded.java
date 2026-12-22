@@ -6,5 +6,5 @@ import java.util.List;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record Embedded(
-      List<Lesson> events
+        List<Lesson> events
 ) {}
