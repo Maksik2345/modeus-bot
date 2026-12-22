@@ -1,0 +1,42 @@
+package ru.urfu.modeusbot.client;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.MediaType;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClient;
+
+import java.time.Instant;
+import java.util.List;
+import java.util.Map;
+
+@Component
+public class ModeusClient {
+    private final RestClient restClient;
+    private final String token;
+    private final String personId;
+
+    public ModeusClient(
+            @Value("${modeus.base-url}") String baseUrl,
+            @Value("${modeus.token}") String token,
+            @Value("${modeus.person-id}") String personId ) {
+        this.restClient = RestClient.create(baseUrl);
+        this.token = token;
+        this.personId = personId;
+    }
+
+    public String getSchedule(Instant from, Instant to) {
+        Map<String, Object> requestBody = Map.of(
+                "size", 500,
+                "timeMin", from.toString(),
+                "timeMax", to.toString(),
+                "attendeePersonId", List.of(personId));
+
+        return restClient.post()
+                .uri("/schedule-calendar-v2/api/calendar/events/search?tz=Asia/Yekaterinburg")
+                .headers(headers -> headers.setBearerAuth(token))
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(requestBody)
+                .retrieve()
+                .body(String.class);
+    }
+}
